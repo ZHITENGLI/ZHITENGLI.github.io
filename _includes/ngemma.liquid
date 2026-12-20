@@ -1,0 +1,27 @@
+{% assign english = false %}
+{% if page.lang == 'en' %}{% assign english = true %}{% endif %}
+<article class="blog-reading ng-story" id="ng-top" lang="{{ page.lang }}">
+  <nav class="ng-nav" aria-label="{% if english %}Article navigation{% else %}文章导航{% endif %}">
+    <a class="ng-back" href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">←</span> Blog</a>
+    <details class="ng-menu">
+      <summary>{% if english %}Contents{% else %}目录{% endif %}</summary>
+      <ol>{% for section in page.sections %}
+        <li><a href="#{{ section.id }}">{{ section.title | escape }}</a></li>{% endfor %}
+      </ol>
+    </details>
+    <div class="ng-langs">{% if english %}
+      <span aria-current="page" lang="en">EN</span><a lang="zh-CN" hreflang="zh-CN" href="{{ page.other_version | relative_url }}">中文</a>
+    {% else %}
+      <a lang="en" hreflang="en" href="{{ page.other_version | relative_url }}">EN</a><span aria-current="page" lang="zh-CN">中文</span>
+    {% endif %}</div>
+  </nav>
+  {% include blog-outline.liquid %}
+  <header class="ng-heading">
+    <h1>{{ page.title | escape | replace: 'Gemma 4', '<span class="ng-keep">Gemma 4</span>' }}</h1>
+    <p class="ng-deck">{{ page.description | escape | replace: 'o_proj', '<code>o_proj</code>' | replace: 'gate_proj', '<code>gate_proj</code>' }}</p>
+    <div class="ng-meta"><span>{{ page.author | escape }}</span><span aria-hidden="true">·</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if english %}{{ page.date | date: '%b %d, %Y' }}{% else %}{{ page.date | date: '%Y 年 %m 月 %d 日' }}{% endif %}</time></div>
+  </header>
+  <div class="blog-prose ng-body">{{ content }}</div>
+  <footer class="ng-foot"><span>{{ page.author | escape }}</span><a href="#ng-top">{% if english %}Back to top{% else %}回到开头{% endif %} ↑</a></footer>
+</article>
+<script src="{{ '/assets/js/ngemma.js' | relative_url }}" defer></script>

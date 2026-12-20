@@ -1,0 +1,11 @@
+{% assign toc_items = page.sections | default: page.toc %}
+{% assign toc_lang = page.lang | default: site.lang | slice: 0, 2 %}
+{% if toc_lang == 'zh' %}{% assign toc_label = '目录' %}{% else %}{% assign toc_label = 'Contents' %}{% endif %}
+<nav class="blog-outline" aria-label="{{ toc_label }}"{% unless toc_items %} hidden{% endunless %}>
+  <div class="blog-outline-body">
+    <div class="blog-outline-heading">{{ toc_label }}</div>
+    <ol>{% for item in toc_items %}
+      <li><a href="#{{ item.id | escape }}" title="{{ item.title | escape }}">{{ item.short | default: item.title | escape }}</a></li>{% endfor %}
+    </ol>
+  </div>
+</nav>

@@ -49,6 +49,53 @@ table.table a {
   }
 }
 
+// Keep table text readable even before the theme script applies .table-dark.
+html[data-theme="dark"] .table {
+  color: var(--global-text-color);
+}
+
+.news .table th[scope="row"] {
+  width: 20%;
+  color: var(--global-text-color-light);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.news .news-scroll {
+  max-height: 60vw;
+}
+
+@media (max-width: 575.98px) {
+  .news {
+    .news-scroll {
+      max-height: 30rem;
+      max-height: min(30rem, 75svh);
+    }
+
+    .table {
+      margin-bottom: 0;
+
+      th[scope="row"],
+      td {
+        display: block;
+        width: auto;
+        padding-inline: 0;
+      }
+
+      th[scope="row"] {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        padding-block: 0.4rem 0.1rem;
+      }
+
+      td {
+        padding-block: 0 0.55rem;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}
+
 .table-dark {
   background-color: transparent;
   &.table-bordered {
@@ -247,7 +294,7 @@ ul.task-list input[type="checkbox"] {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
-  opacity: 0.95;
+  opacity: 1;
 }
 
 .navbar .dropdown-menu {
@@ -674,7 +721,7 @@ footer.sticky-bottom {
     }
 
     &.active .page-link {
-      color: $white-color;
+      color: var(--global-hover-text-color);
       background-color: var(--global-theme-color);
 
       &:hover {
@@ -754,7 +801,7 @@ footer.sticky-bottom {
   }
 
   h2.bibliography {
-    color: var(--global-divider-color);
+    color: var(--global-text-color-light);
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
@@ -778,10 +825,12 @@ footer.sticky-bottom {
         abbr {
           display: inline-block;
           background-color: var(--global-theme-color);
+          // MDB forces white badge text, even on the mint background.
+          color: var(--global-hover-text-color) !important;
           margin-bottom: 0.5rem;
 
           a {
-            color: white;
+            color: inherit;
 
             &:hover {
               text-decoration: none;
@@ -1380,5 +1429,5 @@ ninja-keys::part(ninja-input-wrapper) {
 // highlight-search-term
 ::highlight(search) {
   background-color: var(--global-theme-color);
-  color: var(--global-text-color);
+  color: var(--global-hover-text-color);
 }

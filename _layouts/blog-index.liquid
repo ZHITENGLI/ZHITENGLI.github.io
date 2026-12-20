@@ -1,0 +1,47 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+<div class="blog-index">
+  <header class="blog-heading">
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.description | escape }}</p>
+  </header>
+  {% if site.show_drafts %}
+    <aside class="blog-preview-note">本地预览 · 标有 Draft 的文章仅为草稿。</aside>
+  {% endif %}
+  <section aria-label="Blog posts">
+    {% assign entries = site.posts | sort: 'date' | reverse %}
+    {% for post in entries %}
+      {% if post.translation_only %}{% continue %}{% endif %}
+      <article class="blog-entry">
+        <div class="blog-meta">
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %d, %Y' }}</time>
+          {% if site.show_drafts and post.ngemma %}<span class="blog-draft">Draft</span>{% endif %}
+          {% if post.preview_sample %}<span class="blog-draft">Draft · 排版示例</span>{% endif %}
+        </div>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+        <p>{{ post.description | escape }}</p>
+        <div class="blog-entry-links">
+          {% if post.other_version %}
+          {% if post.lang == 'en' %}
+            {% assign english_url = post.url %}{% assign chinese_url = post.other_version %}
+          {% else %}
+            {% assign english_url = post.other_version %}{% assign chinese_url = post.url %}
+          {% endif %}
+          <a lang="en" hreflang="en" href="{{ english_url | relative_url }}">EN</a>
+          <a lang="zh-CN" hreflang="zh-CN" href="{{ chinese_url | relative_url }}">中文</a>
+          {% else %}
+          <a href="{{ post.url | relative_url }}" aria-label="Read: {{ post.title | escape }}">Read</a>
+          {% endif %}
+          {% if post.paper_url %}<a href="{{ post.paper_url | escape }}">Paper</a>{% endif %}
+          {% if post.code_url %}<a href="{{ post.code_url | escape }}">Code</a>{% endif %}
+          {% if post.slides_url %}<a href="{{ post.slides_url | escape }}">Slides</a>{% endif %}
+          {% if post.experiment_url %}<a href="{{ post.experiment_url | escape }}">Experiment</a>{% endif %}
+        </div>
+      </article>
+    {% else %}
+      <div class="blog-empty"><h2>Notes in the making.</h2><p>文章正在准备中，之后会在这里更新。</p></div>
+    {% endfor %}
+  </section>
+</div>

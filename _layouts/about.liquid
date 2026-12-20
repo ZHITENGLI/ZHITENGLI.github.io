@@ -5,14 +5,16 @@ layout: default
   <header class="post-header">
     <div class="d-flex align-items-center">
       <!-- Profile Image -->
-      <div class="profile float-left">
+      <div class="profile float-left" style="width: 30%; flex: 0 0 30%;">
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          <img src="{{ profile_image_path }}" alt="Profile image" class="img-fluid profile-img" style="height: 280px; object-fit: cover;">
+          <div style="position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;">
+            <img src="{{ profile_image_path | relative_url }}" alt="Profile image" class="img-fluid profile-img" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; transform: none;">
+          </div>
         {% endif %}
       </div>
       <!-- Name and Title -->
-      <div class="col-sm-9">
+      <div class="col-sm-9" style="flex: 1; min-width: 0; max-width: none;">
         <h1 class="post-title">
           {{ site.first_name }} {{ site.last_name }}
         </h1>
@@ -50,6 +52,8 @@ layout: default
       {% include news.liquid limit=true %}
     {% endif %}
     <div style="margin-bottom: 50px;"></div>
+
+    {% include blog-latest.liquid %}
 
     <!-- Selected papers -->
     {% if page.selected_papers %}

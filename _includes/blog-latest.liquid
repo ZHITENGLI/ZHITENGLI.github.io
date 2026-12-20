@@ -1,0 +1,18 @@
+{% if site.posts.size > 0 %}
+<section class="blog-home-latest" aria-label="Recent posts" style="margin: 3rem 0;">
+  <h2><a href="{{ '/blog/' | relative_url }}" style="color: inherit;">Blog</a></h2>
+  {% assign shown = 0 %}
+  {% for post in site.posts %}
+  {% if post.translation_only %}{% continue %}{% endif %}
+  {% assign shown = shown | plus: 1 %}
+  <p style="margin: 1rem 0;">
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}" style="font-size: .875rem; margin-right: 1rem;">{{ post.date | date: '%b %d, %Y' }}</time>
+    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    {% if post.other_version %}<small> · {% if post.lang == 'en' %}<a lang="zh-CN" hreflang="zh-CN" href="{{ post.other_version | relative_url }}">中文</a>{% else %}<a lang="en" hreflang="en" href="{{ post.other_version | relative_url }}">EN</a>{% endif %}</small>{% endif %}
+    {% if site.show_drafts and post.ngemma %}<small> · Draft</small>{% endif %}
+    {% if post.preview_sample %}<small> · Draft</small>{% endif %}
+  </p>
+  {% if shown == 3 %}{% break %}{% endif %}
+  {% endfor %}
+</section>
+{% endif %}
