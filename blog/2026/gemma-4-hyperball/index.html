@@ -28,37 +28,29 @@
   (() => {
     const base = "/blog/2026/gemma-4-hyperball/";
     const { origin, pathname } = location;
-    if (origin !== "https://zhitengli.github.io" || (pathname !== base && pathname !== base + "zh/")) return;
-    if (window.top !== window || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
-    if (document.querySelector("script[data-ngemma-views]")) return;
+    if (origin !== "https://zhitengli.github.io" || window.top !== window) return;
+    const lang = pathname === base ? "en" : pathname === base + "zh/" ? "zh" : "";
+    if (!lang || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+    if (window.ngemmaViewScheduled) return;
+    window.ngemmaViewScheduled = true;
 
-    const id = "G-257PDWCHKX";
-    const tag = document.createElement("script");
-    tag.async = true;
-    tag.dataset.ngemmaViews = "";
-    tag.referrerPolicy = "no-referrer";
-    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      window.dataLayer.push(arguments);
-    }
-    gtag("consent", "default", {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: "denied",
-    });
-    gtag("set", "ads_data_redaction", true);
-    gtag("js", new Date());
-    gtag("config", id, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      page_location: origin + pathname,
-      page_referrer: "",
-      page_title: pathname === base ? "nGemma (EN)" : "nGemma (中文)",
-      send_page_view: true,
-    });
-    document.head.appendChild(tag);
+    // One increment per visible document. Do not send the URL, referrer or credentials.
+    const count = () => {
+      if (document.prerendering || document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", count);
+      document.removeEventListener("prerenderingchange", count);
+      fetch("https://script.google.com/macros/s/AKfycbyrP_kHN5pDTTM9r6LZFkpk5mdEJT1LSlgk1sKVFVbGPbB4d4mv-RyM48VEvLVyW233/exec", {
+        method: "POST",
+        body: lang,
+        mode: "no-cors",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        keepalive: true,
+      }).catch(() => {});
+    };
+    document.addEventListener("visibilitychange", count);
+    document.addEventListener("prerenderingchange", count);
+    count();
   })();
 </script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
     addBackToTop();
