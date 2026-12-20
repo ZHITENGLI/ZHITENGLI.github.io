@@ -51,28 +51,37 @@
   {% endunless %}
 {% endif %}
 
-{% if site.serve_og_meta %}
+{% if site.serve_og_meta or page.og_image %}
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:title" content="{% if page.title %}{{ page.title | escape }} | {{ title | escape }}{% else %}{{ title }}{% endif %}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
-  <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+  <meta property="og:description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
     <meta property="og:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
   {% endif %}
-  <meta property="og:locale" content="{{ site.lang }}">
+  {% if page.og_image_width and page.og_image_height %}
+    <meta property="og:image:width" content="{{ page.og_image_width }}">
+    <meta property="og:image:height" content="{{ page.og_image_height }}">
+  {% endif %}
+  {% if page.og_image_alt %}
+    <meta property="og:image:alt" content="{{ page.og_image_alt | escape }}">
+    <meta name="twitter:image:alt" content="{{ page.og_image_alt | escape }}">
+  {% endif %}
+  <meta property="og:locale" content="{{ page.og_locale | default: site.lang | escape }}">
 
   <!-- Twitter card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+  <meta name="twitter:card" content="{% if page.og_image %}summary_large_image{% else %}summary{% endif %}">
+  <meta name="twitter:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ title }}{% endif %}">
+  <meta name="twitter:description" content="{% if page.description %}{{ page.description | escape }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
     <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
   {% endif %}
-  {% if site.x_username %}
-    <meta name="twitter:site" content="@{{ site.x_username }}">
-    <meta name="twitter:creator" content="@{{ site.x_username }}">
+  {% assign card_author = page.x_username | default: site.x_username %}
+  {% if card_author %}
+    <meta name="twitter:site" content="@{{ card_author | escape }}">
+    <meta name="twitter:creator" content="@{{ card_author | escape }}">
   {% endif %}
 {% endif %}
 

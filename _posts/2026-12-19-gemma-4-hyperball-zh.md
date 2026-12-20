@@ -6,6 +6,12 @@ date: 2026-12-19 13:52:00 +0800
 author: Zhiteng Li
 lang: zh-CN
 ngemma: true
+og_image: https://zhitengli.github.io/assets/img/blog/ngemma/share-zh.png
+og_image_alt: "逐项消去共同的随机倍率后，Gemma 4 31B 的投影半径收拢到 1 附近。上方同步显示五款 Base 模型的计数。"
+og_image_width: 1496
+og_image_height: 748
+og_locale: zh_CN
+x_username: ZhitengLee
 translation_only: true
 permalink: /blog/2026/gemma-4-hyperball/zh/
 other_version: /blog/2026/gemma-4-hyperball/

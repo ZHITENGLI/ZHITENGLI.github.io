@@ -6,6 +6,12 @@ date: 2026-12-19 13:52:00 +0800
 author: Zhiteng Li
 lang: en
 ngemma: true
+og_image: https://zhitengli.github.io/assets/img/blog/ngemma/share-en.png
+og_image_alt: "Gemma 4 31B projection radii approach one as the shared random multipliers are removed. Counts above the chart cover all five Base models."
+og_image_width: 1496
+og_image_height: 748
+og_locale: en_US
+x_username: ZhitengLee
 translation_only: false
 permalink: /blog/2026/gemma-4-hyperball/
 other_version: /blog/2026/gemma-4-hyperball/zh/
