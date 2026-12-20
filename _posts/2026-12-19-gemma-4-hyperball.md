@@ -6,6 +6,8 @@ date: 2026-12-19 13:52:00 +0800
 author: Zhiteng Li
 lang: en
 ngemma: true
+home_figure: ngemma
+home_summary: "Five Gemma 4 models share the same random multipliers. Undoing them reveals a norm constraint across all 967 projection groups."
 og_image: https://zhitengli.github.io/assets/img/blog/ngemma/share-en.png
 og_image_alt: "Gemma 4 31B projection radii approach one as the shared random multipliers are removed. Counts above the chart cover all five Base models."
 og_image_width: 1496

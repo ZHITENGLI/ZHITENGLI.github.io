@@ -1,18 +1,35 @@
 {% if site.posts.size > 0 %}
-<section class="blog-home-latest" aria-label="Recent posts" style="margin: 3rem 0;">
-  <h2><a href="{{ '/blog/' | relative_url }}" style="color: inherit;">Blog</a></h2>
+<link rel="stylesheet" href="{{ '/assets/css/blog-home.css' | relative_url }}">
+<section class="blog-home-latest" aria-labelledby="recent-blog-title">
+  <div class="home-blog-head">
+    <h2 id="recent-blog-title"><a href="{{ '/blog/' | relative_url }}">Blog</a></h2>
+    <a href="{{ '/blog/' | relative_url }}">All posts <span aria-hidden="true">↗</span></a>
+  </div>
   {% assign shown = 0 %}
+  {% assign use_orbit = false %}
   {% for post in site.posts %}
-  {% if post.translation_only %}{% continue %}{% endif %}
-  {% assign shown = shown | plus: 1 %}
-  <p style="margin: 1rem 0;">
-    <time datetime="{{ post.date | date: '%Y-%m-%d' }}" style="font-size: .875rem; margin-right: 1rem;">{{ post.date | date: '%b %d, %Y' }}</time>
-    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-    {% if post.other_version %}<small> · {% if post.lang == 'en' %}<a lang="zh-CN" hreflang="zh-CN" href="{{ post.other_version | relative_url }}">中文</a>{% else %}<a lang="en" hreflang="en" href="{{ post.other_version | relative_url }}">EN</a>{% endif %}</small>{% endif %}
-    {% if site.show_drafts and post.ngemma %}<small> · Draft</small>{% endif %}
-    {% if post.preview_sample %}<small> · Draft</small>{% endif %}
-  </p>
-  {% if shown == 3 %}{% break %}{% endif %}
+    {% if post.translation_only %}{% continue %}{% endif %}
+    {% assign shown = shown | plus: 1 %}
+    <article class="home-post{% if post.home_figure %} has-figure{% endif %}" lang="{{ post.lang | default: 'en' }}">
+      {% if post.home_figure == 'ngemma' %}
+        {% assign use_orbit = true %}
+        <div class="home-orbit">
+          <div class="ng-orbit" data-slots="{% include ngemma-slots.liquid %}" role="img" aria-label="Gemma 4 31B. As the shared multipliers are removed, all 240 projection groups converge to within 0.05% of unit radius.">
+            <img class="home-poster" src="{{ '/assets/img/blog/ngemma/shell-en.svg' | relative_url }}" width="840" height="420" alt="" loading="lazy">
+          </div>
+        </div>
+      {% elsif post.home_figure %}
+        <img class="home-poster" src="{{ post.home_figure | relative_url }}" loading="lazy" alt="{{ post.home_figure_alt | escape }}">
+      {% endif %}
+      <div class="home-post-copy">
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %d, %Y' }}</time>
+        {% if site.show_drafts and post.ngemma or post.preview_sample %}<small> · Draft</small>{% endif %}
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {% if post.home_summary %}<p>{{ post.home_summary | escape }}</p>{% endif %}
+      </div>
+    </article>
+    {% if shown == 3 %}{% break %}{% endif %}
   {% endfor %}
 </section>
+{% if use_orbit %}<script defer src="{{ '/assets/js/ngemma.js' | relative_url }}?home=1"></script>{% endif %}
 {% endif %}

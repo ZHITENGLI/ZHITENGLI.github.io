@@ -6,7 +6,8 @@
     return;
   }
   const stories = Array.from(document.querySelectorAll('article.ng-story'));
-  if (!stories.length) return;
+  const previews = document.querySelectorAll('.home-orbit');
+  if (!stories.length && !previews.length) return;
   const offline = stories.length > 1;
   const make = (tag, cls, label) => {
     const el = document.createElement(tag);
@@ -23,7 +24,7 @@
   };
   // Each slot holds the independently replayed scalar followed by the five
   // observed radii. A missing cell has no scalar to draw. Keep its index.
-  function orbit(root,t) {
+  function orbit(root,t,preview=false) {
     const host=root.querySelector('.ng-orbit');
     if (!host) return;
     let raw;
@@ -127,8 +128,8 @@
       const width=surface.getBoundingClientRect().width;
       if (width<20 || root.hidden) return;
       readColors();
-      w=width;compact=w<500;
-      h=compact?Math.round(Math.min(254,w*.8)+137):Math.round(w*.421);
+      w=width;compact=!preview&&w<500;
+      h=preview?Math.round(w/2.05):compact?Math.round(Math.min(254,w*.8)+137):Math.round(w*.421);
       pixels=Math.min(2.5,window.devicePixelRatio||1);
       surface.style.height=h+'px';
       surface.width=Math.round(w*pixels);surface.height=Math.round(h*pixels);
@@ -147,8 +148,8 @@
     };
     function globe(pts) {
       const diameter=compact?h-137:h;
-      const R=diameter*.336;
-      const cx=compact?w/2:w*.228;
+      const R=diameter*(preview ? .318 : .336);
+      const cx=preview?w*.24:compact?w/2:w*.228;
       const cy=diameter*.498;
       const angle=spinning+.5;
       const tilt=.32, cs=Math.cos(tilt), sn=Math.sin(tilt);
@@ -203,7 +204,7 @@
     }
     function strip(pts,phase) {
       const small=w<630;
-      const left=compact?43:w*.513+26,right=w-(compact?12:18);
+      const left=preview?w*.47+31:compact?43:w*.513+26,right=w-(preview?8:compact?12:18);
       const top=compact?h-110:h*.23,bottom=compact?h-27:h*.80;
       const mid=(top+bottom)/2;
       const tickSize=small?11:12;
@@ -212,16 +213,22 @@
       const y=r=>mid-(r-1)*(bottom-top)/.10;
       const c=palette;
       const tip=Math.min(n,Math.floor(phase));
+      if(preview){
+        print('Gemma 4 31B',left,top-16,c.ink,'left',w<360?10:12,600);
+        if(w>=346)print(data[index].inside[tip]+' / '+n,right,top-16,c.teal,'right',w<390?10:12,550);
+      }
       const guideY=compact?top-20:top-30;
-      print(t('矩阵半径','Matrix radius'),left,guideY,c.ink,'left',small?11:13,600);
-      const seriesName=names[index]+'  ·  ';
-      const stateLabel=tip===0?before:tip===n?after:'#'+(tip-1);
-      const fullLabel=seriesName+stateLabel;
-      ctx.save();
-      ctx.font='500 '+tickSize+'px sans-serif';
-      const narrow=ctx.measureText(fullLabel).width+ctx.measureText(t('矩阵半径','Matrix radius')).width+24>right-left;
-      ctx.restore();
-      print(narrow?stateLabel:fullLabel,right,guideY,c.muted,'right',tickSize,500);
+      if(!preview){
+        print(t('矩阵半径','Matrix radius'),left,guideY,c.ink,'left',small?11:13,600);
+        const seriesName=names[index]+'  ·  ';
+        const stateLabel=tip===0?before:tip===n?after:'#'+(tip-1);
+        const fullLabel=seriesName+stateLabel;
+        ctx.save();
+        ctx.font='500 '+tickSize+'px sans-serif';
+        const narrow=ctx.measureText(fullLabel).width+ctx.measureText(t('矩阵半径','Matrix radius')).width+24>right-left;
+        ctx.restore();
+        print(narrow?stateLabel:fullLabel,right,guideY,c.muted,'right',tickSize,500);
+      }
       for (const v of [.95,1,1.05]) {
         if (v!==1)ctx.setLineDash([3,3]);
         line(left,y(v),right,y(v),v===1?c.teal:c.line,v===1?1.2:.8,.64);
@@ -232,12 +239,16 @@
         const p=x(tip-.5);
         line(p,top-5,p,bottom+4,c.teal,1,.57);
       }
-      const radius=small?1.75:2.15;
+      const radius=preview?Math.min(1.7,Math.max(1.1,w/296)):small?1.75:2.15;
       for (const v of pts){
         const px=x(v.i);
         if(v.u>0)dot(px,y(v.a),radius*.86,c.muted,.25*v.u);
         if(v.u>0&&v.u<1)line(px,y(v.a),px,y(v.r),c.teal,.9,.38);
         dot(px,y(v.r),v.u===1?radius*.90:radius,v.c,v.u===1?.90:.86);
+      }
+      if(preview){
+        print(tip===0?before:tip===n?after:'Index '+(tip-1), (left+right)/2,bottom+16,c.muted,'center',11,500);
+        return;
       }
       print('0',left,bottom+17,c.muted,'center',tickSize);
       print(labelKey,(left+right)/2,bottom+17,c.muted,'center',tickSize);
@@ -304,7 +315,10 @@
       draw();sync();
       if(notify)announce();
     }
-    view.append(top,tabs,surface,ctl,note);
+    if(preview){
+      view.append(surface);
+      root.append(pause);
+    } else view.append(top,tabs,surface,ctl,note);
     host.append(view);host.classList.add('is-live');
     fit();update(false);
     if ('ResizeObserver' in window) new ResizeObserver(entries=>{
@@ -904,6 +918,7 @@
       id = root.querySelector('.ng-citation h2')?.id || id;
     return id.replace(/^(en|zh)-/,'');
   }
+  for(const preview of previews) orbit(preview,(_,english)=>english,true);
   for (const root of stories) {
     const en = root.lang === 'en';
     const t = (zh,eng) => en ? eng : zh;
