@@ -1,29 +1,29 @@
 <script>
   (() => {
-    const base = "/blog/2026/gemma-4-hyperball/";
+    const base = '/blog/2026/gemma-4-hyperball/';
     const { origin, pathname } = location;
-    if (origin !== "https://zhitengli.github.io" || window.top !== window) return;
-    const lang = pathname === base ? "en" : pathname === base + "zh/" ? "zh" : "";
-    if (!lang || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+    if (origin !== 'https://zhitengli.github.io' || window.top !== window) return;
+    const lang = pathname === base ? 'en' : pathname === base + 'zh/' ? 'zh' : '';
+    if (!lang || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
     if (window.ngemmaViewScheduled) return;
     window.ngemmaViewScheduled = true;
 
     // One increment per visible document. Do not send the URL, referrer or credentials.
     const count = () => {
-      if (document.prerendering || document.visibilityState !== "visible") return;
-      document.removeEventListener("visibilitychange", count);
-      document.removeEventListener("prerenderingchange", count);
-      fetch("https://script.google.com/macros/s/AKfycbyrP_kHN5pDTTM9r6LZFkpk5mdEJT1LSlgk1sKVFVbGPbB4d4mv-RyM48VEvLVyW233/exec", {
-        method: "POST",
+      if (document.prerendering || document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', count);
+      document.removeEventListener('prerenderingchange', count);
+      fetch('https://script.google.com/macros/s/AKfycbyrP_kHN5pDTTM9r6LZFkpk5mdEJT1LSlgk1sKVFVbGPbB4d4mv-RyM48VEvLVyW233/exec', {
+        method: 'POST',
         body: lang,
-        mode: "no-cors",
-        credentials: "omit",
-        referrerPolicy: "no-referrer",
+        mode: 'no-cors',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
         keepalive: true,
       }).catch(() => {});
     };
-    document.addEventListener("visibilitychange", count);
-    document.addEventListener("prerenderingchange", count);
+    document.addEventListener('visibilitychange', count);
+    document.addEventListener('prerenderingchange', count);
     count();
   })();
 </script>
