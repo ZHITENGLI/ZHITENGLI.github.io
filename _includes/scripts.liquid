@@ -212,7 +212,9 @@
   {% endunless %}
 {% endif %}
 
-{% if site.enable_google_analytics %}
+{% if page.url == '/blog/2026/gemma-4-hyperball/' or page.url == '/blog/2026/gemma-4-hyperball/zh/' %}
+  {% unless site.show_drafts %}{% include ngemma-views.liquid %}{% endunless %}
+{% elsif site.enable_google_analytics %}
   <!-- Analytics -->
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
