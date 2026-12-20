@@ -6,6 +6,7 @@ date: 2026-12-19 13:52:00 +0800
 author: Zhiteng Li
 lang: en
 ngemma: true
+code_url: https://github.com/ZHITENGLI/nGemma
 home_figure: ngemma
 home_summary: "Five Gemma 4 models share the same random multipliers. Undoing them reveals a norm constraint across all 967 projection groups."
 og_image: https://zhitengli.github.io/assets/img/blog/ngemma/share-en.png
@@ -322,6 +323,8 @@ The four exceptions are positions 66 and 92 in both 12B and 31B. Their multiplie
 **Could a group median hide an outlier?** Split the 967 groups into individual matrices. Just 15 of 9,239 start within the band. After removing the multipliers, **all 9,239 fall inside it**. Even the largest deviation, in the Q projection of 12B layer 15, is just 0.0329%.
 
 Small differences between models survive. Normalizing each matrix to unit radius would erase them.
+
+The [nGemma repository](https://github.com/ZHITENGLI/nGemma) includes the measured radii of all 9,239 matrices. Run `python -m ngemma reproduce` from the repository root to check these counts with NumPy alone, without downloading any weights.
 
 The n in **nGemma** stands for normalize. The architecture and parameter count stay the same.
 

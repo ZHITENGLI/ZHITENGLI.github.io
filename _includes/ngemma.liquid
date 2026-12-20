@@ -19,7 +19,7 @@
   <header class="ng-heading">
     <h1>{{ page.title | escape | replace: 'Gemma 4', '<span class="ng-keep">Gemma 4</span>' }}</h1>
     <p class="ng-deck">{{ page.description | escape | replace: 'o_proj', '<code>o_proj</code>' | replace: 'gate_proj', '<code>gate_proj</code>' }}</p>
-    <div class="ng-meta"><span>{{ page.author | escape }}</span><span aria-hidden="true">·</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if english %}{{ page.date | date: '%b %d, %Y' }}{% else %}{{ page.date | date: '%Y 年 %m 月 %d 日' }}{% endif %}</time></div>
+    <div class="ng-meta"><span>{{ page.author | escape }}</span><span aria-hidden="true">·</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if english %}{{ page.date | date: '%b %d, %Y' }}{% else %}{{ page.date | date: '%Y 年 %m 月 %d 日' }}{% endif %}</time>{% if page.code_url %}<span class="ng-code-link"><span aria-hidden="true">·</span> <a href="{{ page.code_url | escape }}" aria-label="{% if english %}Reproduction code on GitHub{% else %}在 GitHub 查看复现代码{% endif %}">GitHub <span aria-hidden="true">↗</span></a></span>{% endif %}</div>
   </header>
   <div class="blog-prose ng-body">{{ content }}</div>
   <footer class="ng-foot"><span>{{ page.author | escape }}</span><a href="#ng-top">{% if english %}Back to top{% else %}回到开头{% endif %} ↑</a></footer>

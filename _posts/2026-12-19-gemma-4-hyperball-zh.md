@@ -6,6 +6,7 @@ date: 2026-12-19 13:52:00 +0800
 author: Zhiteng Li
 lang: zh-CN
 ngemma: true
+code_url: https://github.com/ZHITENGLI/nGemma
 og_image: https://zhitengli.github.io/assets/img/blog/ngemma/share-zh.png
 og_image_alt: "逐项消去共同的随机倍率后，Gemma 4 31B 的投影半径收拢到 1 附近。上方同步显示五款 Base 模型的计数。"
 og_image_width: 1496
@@ -320,6 +321,8 @@ K 的增益由同一位置的 Q 增益换算，γ<sub>k</sub> ≈ 32/(dγ<sub>q<
 **同组的中位数会不会掩盖例外？** 把 967 组拆开，逐张计算。发布版里，9,239 张矩阵只有 15 张落在这个范围内。消去倍率后，**9,239 张全部进入范围**，离 1 最远的是 12B 第 15 层的 Q，偏差也只有 0.0329%。
 
 模型之间原有的细微差别仍然保留着。直接把每张矩阵归一化到 1，就会把这部分信息一并抹去。
+
+[nGemma 复现仓库](https://github.com/ZHITENGLI/nGemma/blob/main/README.zh-CN.md)附有这 9,239 张矩阵的实测半径。在仓库根目录运行 `python -m ngemma reproduce`，只用 NumPy 就能重算上面的结果，无需下载权重。
 
 **nGemma** 的 n 取自 normalize。整个变换保留原有的模型结构和参数量。
 

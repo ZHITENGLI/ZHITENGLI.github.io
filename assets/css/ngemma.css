@@ -51,7 +51,11 @@ html[data-theme="dark"] .ng-story {
 .ng-story:lang(en) h1 {font: 600 clamp(2.3rem,5.5vw,3.35rem)/1.1 var(--ng-serif);letter-spacing:-.032em}
 .ng-heading .ng-keep {white-space:nowrap}
 .ng-heading .ng-deck {overflow-wrap:break-word;font-size:1.15rem;line-height:1.65;margin:0 0 1rem;color:var(--ng-muted);text-wrap:balance}
-.ng-meta {font-size:.9rem;letter-spacing:.002em}
+.ng-meta {font-size:.9rem;letter-spacing:.002em;flex-wrap:wrap;row-gap:.25rem}
+.ng-meta .ng-code-link {display:inline-flex;align-items:center;gap:.65rem;white-space:nowrap}
+.ng-meta .ng-code-link a {font-weight:600}
+.ng-meta .ng-code-link span[aria-hidden] {color:var(--ng-muted);font-weight:400}
+@media (max-width:430px) { .ng-meta,.ng-meta .ng-code-link {column-gap:.42rem} .ng-meta {font-size:.81rem} }
 .ng-meta time,.ng-meta span + span {color:var(--ng-muted)}
 .ng-meta span:first-child {font-weight:600}
 .ng-body {font:400 1.085rem/1.96 var(--ng-sans);letter-spacing:.003em;overflow-wrap:break-word}
