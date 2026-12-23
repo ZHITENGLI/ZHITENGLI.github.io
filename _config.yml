@@ -15,6 +15,7 @@ footer_text: >
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
 keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+timezone: Asia/Shanghai
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ztli.JPG # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 

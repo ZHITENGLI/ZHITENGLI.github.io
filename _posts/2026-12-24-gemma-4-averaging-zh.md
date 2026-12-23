@@ -259,7 +259,7 @@ sections:
 
 1. 本文使用 [Google 发布的 Gemma 4 Base 原生 FP32 权重](https://github.com/google-deepmind/gemma/blob/19e2a13999ba10b818ee128dfe33a8d50afa1684/gemma/gm/ckpts/_paths.py#L61-L65)。参考范数和发布倍率见 [nGemma](/blog/2026/gemma-4-hyperball/zh/)。层号从 0 开始。词表去掉特殊和未使用的词元，按行取单位参考范数。H 是向量维度，c 是不超过权重绝对值的最大 2 的整数次幂。图 1 只数 0.38 ≤ c√H ≤ 1.7 且 1.25c ≤ ∣w∣ &lt; 1.75c 的坐标。
 2. 顺序对照用了 9 个训练起点，共 297 张投影矩阵。用同一组系数做加权平均，记作 F。权重为 W，衰减倍率为 r，AdamW 的实际更新量为 u。比较 F(rW + u) 和 rF(W) + F(u)，使用完全相同的 W、r 和 u。
-3. [Glimmer 技术报告第 4.2 节](https://arxiv.org/html/2610.24628v1#S4.SS2.SSS0.Px2)把这种检查点平均称为 *souping*。[SWA](https://arxiv.org/abs/1803.05407) 研究了同一条训练轨迹上的权重平均，[Model Soups](https://arxiv.org/abs/2203.05482) 则研究了不同超参数下得到的微调模型。
+3. [Glimmer 技术报告第 4.2 节](https://arxiv.org/html/2610.24628v1#S4.SS2.SSS0.Px2)把这种检查点平均称为 _souping_。[SWA](https://arxiv.org/abs/1803.05407) 研究了同一条训练轨迹上的权重平均，[Model Soups](https://arxiv.org/abs/2203.05482) 则研究了不同超参数下得到的微调模型。
 
 4. [Checkpoint Forensics](https://unemploymentlabs.com/checkpoint-forensics) 和 [Bojie Li 的复现](https://01.me/en/2026/11/checkpoint-forensics/)展示了怎样从权重反查初始化。[主干重放代码](https://github.com/ZHITENGLI/nGemma/blob/main/analysis/averaging/backbone.py)给出按六层分组、模块路径和调用序号 2 生成候选方向的完整规则。图 5 只纳入此前逐张有方向证据的矩阵。词表按整行的有符号余弦换算成角度，先排序，再把曲线保留到 0.01°。
 5. 关于共享词表更像输出层的现象，见 [Press 和 Wolf](https://aclanthology.org/E17-2025/) 以及 [Lopardo 等](https://arxiv.org/abs/2603.26663)。与 Spark 的比较只保留两边均编码为单个词元、解码相同的带空格小写英文，C4 次数比不超过 1.25。按 Gemma 词频分组，两组各 140 和 24 个词元。
