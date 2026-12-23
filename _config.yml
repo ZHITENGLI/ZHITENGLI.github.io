@@ -229,7 +229,7 @@ sass:
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
   # CSSminify2 strips required spaces inside calc(), breaking the sticky outline and heading offsets.
-  exclude: ["assets/css/blog.css", "assets/css/ngemma.css"]
+  exclude: ["assets/css/blog.css", "assets/css/ngemma.css", "assets/css/averaging.css"]
 
 # -----------------------------------------------------------------------------
 # Terser

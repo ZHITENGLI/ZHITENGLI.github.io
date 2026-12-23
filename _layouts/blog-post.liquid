@@ -4,6 +4,10 @@ layout: default
 <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
 {% if page.ngemma %}
 <link rel="stylesheet" href="{{ '/assets/css/ngemma.css' | relative_url }}">
+{% if page.averaging %}
+<link rel="stylesheet" href="{{ '/assets/css/averaging.css' | relative_url }}">
+<script src="{{ '/assets/js/averaging.js' | relative_url }}" defer></script>
+{% endif %}
 {% include ngemma.liquid %}
 {% else %}
 <article class="blog-reading" lang="{{ page.lang | default: site.lang }}">
