@@ -1,0 +1,186 @@
+/* Gemma 4 checkpoint averaging. Shared type, navigation and themes come from ngemma.css. */
+.ng-body:has(.av-figure) > table :is(th,td):first-child {width:48%;font-weight:500}
+.ng-body:has(.av-figure) > table :is(th,td):nth-child(2) {width:21%}
+.ng-body:has(.av-figure) > table td:not(:first-child) {white-space:nowrap}
+.ng-body:has(.av-figure) > table th {vertical-align:bottom}
+.ng-body:has(.av-figure) > table :is(th,td) {padding-inline:.38em;font-size:inherit}
+.ng-body:has(.av-figure) > ol {font:400 .93rem/1.75 var(--ng-sans);padding-left:1.42em;color:var(--ng-muted)}
+.ng-body:has(.av-figure) > ol li {padding-left:.28em;margin:.75em 0}
+.ng-body:has(.av-figure) > ol li::marker {font-variant-numeric:tabular-nums;color:var(--ng-accent)}
+.av-equation {font:1.32rem/1.72 'STIX Two Math','Cambria Math','Times New Roman',serif;letter-spacing:.006em;text-align:center;margin:1.4rem auto 1.55rem}
+.av-equation span {white-space:nowrap}
+.av-figure {--av-warm:#ad4925;--av-veil:#f9ede6;--av-pale:#e2f1ec;break-inside:avoid}
+html[data-theme=dark] .av-figure {--av-warm:#ffae85;--av-veil:#402f2b;--av-pale:#203d3a}
+.ng-body .av-figure figcaption {padding:.76rem 0 0}
+.ng-body .av-figure figcaption strong {color:var(--ng-ink);font-weight:650}
+.av-draw {font:400 .9rem/1.5 var(--ng-sans);font-variant-numeric:tabular-nums;letter-spacing:0;position:relative;
+  border-block:1px solid var(--ng-line);padding:.95rem 0 1rem;color:var(--ng-ink)}
+.av-draw:empty {padding:0;border-width:0}
+.av-draw svg {display:block;max-width:100%;width:100%;height:auto;overflow:visible;font-family:var(--ng-sans)}
+.av-draw svg text {font-variant-numeric:tabular-nums;letter-spacing:0}
+.av-draw .av-row {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.25rem}
+.av-draw .av-head {font-size:.94rem;font-weight:630;line-height:1.4}
+.av-draw .av-head small {font-size:.82rem;font-weight:450;color:var(--ng-muted)}
+.av-draw :is(input,select) {font:inherit;color:inherit;accent-color:var(--ng-accent);min-height:36px}
+.av-draw select {padding:.35rem 1.5rem .35rem .5rem;border-radius:.34rem;border:1px solid var(--ng-line);background:var(--ng-paper);cursor:pointer}
+.av-draw select:focus-visible {outline:2px solid var(--ng-accent);outline-offset:2px}
+.av-draw .av-switch {display:inline-flex;flex-wrap:wrap;align-items:center;border:1px solid var(--ng-line);border-radius:.4rem;padding:2px;gap:2px;background:var(--ng-quiet)}
+.av-draw .av-switch button {font:550 .81rem/1.35 var(--ng-sans);border-radius:.26rem;padding:.4rem .81rem;min-height:34px;flex:auto}
+.av-draw .av-switch button:hover {background:var(--av-pale)}
+.av-draw .av-switch button[aria-pressed=true] {background:var(--ng-accent);color:var(--ng-paper)}
+.av-draw .av-explanation {display:flex;flex-wrap:wrap;align-items:baseline;gap:.24rem .85rem;font-size:.9rem;padding:.73rem .94rem;background:var(--ng-quiet);border-radius:.27rem}
+.av-explanation b {font-size:1rem;color:var(--ng-accent);font-weight:650}
+.av-switchline {margin-bottom:.3rem}
+.av-draw .av-tools {display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;margin-bottom:.96rem}
+.av-tools .av-head {margin-right:auto}
+.av-tools label {display:inline-flex;align-items:center;gap:.48rem;font-size:.83rem;color:var(--ng-muted);margin:0}
+.av-tools label select {font-size:.87rem;color:var(--ng-ink);font-weight:550}
+.av-draw .av-views {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}
+.av-draw .av-panel {min-width:0}
+.av-draw .av-panel > b {display:block;font-weight:600;font-size:.86rem;margin-bottom:.18rem}
+.av-draw .av-values {padding:.85rem .65rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:.32rem;background:var(--ng-quiet);margin-top:.55rem}
+.av-values > div {text-align:center}
+.av-values > div + div {border-left:1px solid var(--ng-line)}
+.av-draw .av-values span {display:block;color:var(--ng-muted);font-size:.83rem;margin-bottom:.1rem}
+.av-draw .av-values strong {font-size:1.28rem;font-weight:610;line-height:1.32}
+.av-draw .av-values small {font-weight:500;font-size:.79rem}
+.av-values div:first-child strong {color:var(--ng-accent)}
+.av-values div:last-child strong {color:var(--av-warm)}
+.av-plot[data-kind=scatter] svg {cursor:crosshair}
+@media screen and (max-width:660px){
+  .av-draw .av-views {grid-template-columns:minmax(0,1fr);gap:1rem}
+  .av-draw .av-switchline {justify-content:center}
+  .av-switchline .av-head {width:100%;text-align:center}
+  .av-draw .av-tools {gap:.45rem .95rem;margin-bottom:.85rem}
+  .av-tools .av-head {width:100%}
+  .av-draw .av-head {font-size:.89rem}
+  .av-tools label {flex:auto}
+  .av-tools select {width:auto;flex:auto}
+  .av-draw .av-values {padding:.68rem .2rem}
+  .av-draw .av-values strong {font-size:1.08rem}
+  .av-draw .av-values small {font-size:.7rem}
+  .av-draw .av-values span {font-size:.76rem}
+  .av-draw .av-explanation {padding:.68rem .75rem;font-size:.845rem}
+  .av-draw .av-explanation b {font-size:.935rem}
+  .av-equation {font-size:1.18rem}
+  .av-equation span {display:block}
+}
+@media screen and (max-width:550px) {
+  .ng-body:has(.av-figure) > table {display:table;font-size:.865rem}
+  .ng-body:has(.av-figure) > table thead {display:table-header-group}
+  .ng-body:has(.av-figure) > table tbody {display:table-row-group}
+  .ng-body:has(.av-figure) > table tr {display:table-row}
+  .ng-body:has(.av-figure) > table :is(td,th) {display:table-cell;line-height:1.48;padding:.55em .28em}
+  .ng-body:has(.av-figure) > table :is(td,th):first-child {font-size:inherit}
+  .ng-body:has(.av-figure) > table th:first-child {height:auto;position:static;overflow:visible;clip-path:none}
+}
+@media screen and (max-width:420px) {
+  .ng-body:has(.av-figure) > table {font-size:.78rem}
+  .ng-body:has(.av-figure) > table :is(th,td):first-child {width:43%}
+  .ng-body:has(.av-figure) > table :is(th,td):nth-child(2) {width:24%}
+  .ng-body:has(.av-figure) > table :is(th,td) {padding-inline:.18em}
+  .av-draw .av-tools {gap:.4rem .6rem}
+  .av-draw .av-tools label {gap:.32rem}
+  .av-tools label select {padding-inline:.28rem}
+  .av-draw .av-values strong {font-size:1rem}
+  .av-draw .av-values span {font-size:.714rem}
+}
+.av-equation.av-pair span {display:inline-block;margin-inline-start:2.2rem}
+@media screen and (max-width:660px) {.av-equation.av-pair span {display:block;margin-inline-start:0}}
+.av-figure .av-key {display:flex;align-items:center;justify-content:center;gap:1.4rem;margin:.7rem auto 1.05rem;color:var(--ng-ink);font-size:.86rem;font-weight:540}
+.av-key span {display:inline-flex;align-items:center;gap:.48rem}
+.av-key span::before {box-sizing:border-box;content:"";width:.64rem;height:.64rem;border-radius:100%;background:var(--ng-accent)}
+.av-key span+span::before {border:2px solid var(--ng-secondary);background:var(--ng-paper)}
+.av-sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.av-figure button:focus-visible {outline:2px solid var(--ng-accent);outline-offset:3px}
+@media screen and (max-width:530px) {
+  .av-key {gap:1.15rem}
+}
+@media print {
+ .av-draw select,.av-draw input,.av-draw .av-switch {display:none}
+ .av-figure {break-inside:avoid}
+}
+/* Vocabulary diagnostics and compact tables */
+.ng-body .av-evidence table, .ng-body .um-note table {display:table;width:100%;table-layout:fixed;font:500 .94rem/1.55 var(--ng-sans);font-variant-numeric:tabular-nums;margin:1.2rem 0}
+.ng-body :is(.av-evidence,.um-note) table :is(td,th){padding:.68em .5em;text-align:right;white-space:normal;vertical-align:middle}
+.ng-body :is(.av-evidence,.um-note) table :is(td,th):first-child{width:46%;text-align:left}
+.ng-body :is(.av-evidence,.um-note) thead{display:table-header-group}
+.ng-body :is(.av-evidence,.um-note) tbody{display:table-row-group}
+.ng-body :is(.av-evidence,.um-note) tr{display:table-row}
+.ng-body :is(.av-evidence,.um-note) table :is(td,th){display:table-cell}
+.av-draw .av-reading {gap:.65rem 1rem}
+.av-reading .av-switch {max-width:100%;flex-wrap:wrap}
+.av-reading .av-switch button {padding:.4rem .7rem;min-height:37px}
+.av-figure .av-line-key {display:flex;flex-wrap:wrap;justify-content:center;gap:.28rem 1.5rem;margin:.92rem 0 .72rem;font-size:.86rem}
+.av-figure .av-line-key span{display:flex;align-items:center;gap:.52rem}
+.av-figure .av-line-key span::before {content:"";width:1.55rem;border-top:2.5px solid var(--ng-accent)}
+.av-figure .av-line-key span+span::before{border-color:var(--ng-secondary);border-top-style:dashed}
+.av-rank-foot {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .8rem;padding:.55rem .7rem;border-radius:.3rem;background:var(--ng-quiet);margin-top:.55rem}
+.av-rank-foot strong {color:var(--av-warm);font-weight:600}
+.av-rate-slider{display:flex;align-items:center;gap:1rem;margin:.6rem 0 .18rem;color:var(--ng-muted);font-size:.85rem}
+.av-rate-slider input {flex:1;min-width:0;cursor:ew-resize;margin:0}
+.av-freq-plot {cursor:crosshair;touch-action:pan-y}
+.av-rate-detail{display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1rem;padding:.68rem .9rem;background:var(--ng-quiet);border-radius:.32rem}
+.av-rate-group{grid-column:1/-1;font-size:.88rem;color:var(--ng-muted);text-align:center}
+.av-rate-point{display:flex;align-items:center;justify-content:center;gap:.4rem .95rem;flex-wrap:wrap}
+.av-rate-point b{color:var(--ng-accent);font-weight:620}
+.av-rate-point:last-child b{color:var(--ng-secondary)}
+.av-rate-point span{white-space:nowrap}
+@media(max-width:720px) {
+  .av-draw .av-reading{justify-content:center}
+  .av-rate-detail{grid-template-columns:1fr;gap:.35rem .8rem}
+  .av-rate-point{display:grid;grid-template-columns:1fr .78fr 1.03fr;gap:.25rem;font-size:.88rem}
+  .av-rate-point span{text-align:right}
+}
+@media(max-width:500px) {
+  .ng-body :is(.av-evidence,.um-note) table {font-size:.81rem}
+  .ng-body :is(.av-evidence,.um-note) table :is(th,td){padding:.52rem .21rem}
+  .ng-body :is(.av-evidence,.um-note) table :is(td,th):first-child{width:39%;height:auto;position:static;clip-path:none;font-size:inherit}
+  .av-reading .av-switch button{font-size:.79rem;padding:.35rem .56rem}
+  .av-rank-foot {justify-content:center;font-size:.85rem}
+  .av-rate-detail{padding:.65rem}
+  .av-rate-group{font-size:.81rem}
+  .av-rate-point{font-size:.82rem}
+}
+@media(pointer:coarse){.av-reading .av-switch button{min-height:44px}.av-rate-slider input{min-height:44px}}
+
+/* Layer-by-projection maps. The two figures share a grid, with independent scales. */
+.av-figure {--av-init:#423994;--av-pair:#006355;--av-empty:#f1f3f4}
+html[data-theme=dark] .av-figure {--av-init:#c6b7ff;--av-pair:#72e2c6;--av-empty:#273035}
+.av-matrix-head,.av-matrix-controls,.av-matrix-key,.av-matrix-key span {display:flex;align-items:center}
+.av-matrix-head {margin:.92rem 0 .5rem;justify-content:space-between;gap:.42rem 1rem;flex-wrap:wrap}
+.av-matrix-head strong {font-size:.94rem;line-height:1.3}
+.av-ramp {width:min(100%,264px)}
+.av-matrix-plot {cursor:crosshair;touch-action:pan-y;user-select:none}
+.av-matrix-controls {gap:.7rem;margin:.36rem 0 0}
+.av-matrix-controls input {flex:1;min-width:0;cursor:pointer;margin:0}
+.av-matrix-controls output {font:540 .88rem/1.3 var(--ng-sans);color:var(--ng-ink);min-width:10.4rem;text-align:right}
+.av-matrix-controls button {display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--ng-line);border-radius:.4rem;color:var(--ng-ink);font-size:1.15rem;line-height:1}
+.av-matrix-controls button:hover {background:var(--ng-quiet)}
+.av-matrix-controls button:disabled {opacity:.32;cursor:auto}
+.av-coverage,.av-matrix-key {font-size:.84rem;color:var(--ng-muted)}
+.av-matrix-key {justify-content:center;gap:.45rem 1.36rem;flex-wrap:wrap;margin:.7rem auto 0}
+.av-matrix-key span {gap:.45rem}
+.av-matrix-key i {display:inline-block;width:.86em;height:.86em}
+.av-matrix-key .av-full {background:var(--av-warm);border-radius:50%;height:.56em;width:.56em}
+.av-matrix-key .av-share {background:linear-gradient(to right bottom,transparent 44%,var(--ng-muted) 45%,var(--ng-muted) 54%,transparent 55%),var(--ng-quiet)}
+.av-matrix-key .av-absent {background:var(--av-empty);border:1px solid var(--ng-line);box-sizing:border-box}
+@media(max-width:560px) {
+  .av-matrix-head {justify-content:center}
+  .av-matrix-controls {gap:.48rem;flex-wrap:wrap}
+  .av-matrix-controls output {width:100%;text-align:center}
+  .av-matrix-key {gap:.32rem .92rem;font-size:.79rem}
+}
+@media(pointer:coarse){.av-matrix-controls button{height:42px;width:42px}}
+@media print{.av-matrix-controls button{display:none}.av-matrix-plot{print-color-adjust:exact}}
+.av-rank-marker text {paint-order:stroke;stroke:var(--ng-paper);stroke-width:3px;stroke-linejoin:round}
+.av-matrix-key .av-coverage {font:inherit;color:var(--ng-ink);font-weight:550}
+
+.av-sweep-controls {display:flex;gap:.9rem;align-items:center;margin:.55rem 0 0}
+.av-sweep-controls button {border:1px solid var(--ng-line);color:var(--ng-accent);border-radius:.36rem;font-size:.85rem;font-weight:600;padding:.31rem .85rem;min-width:5.3rem;min-height:36px}
+.av-sweep-controls button:hover {background:var(--ng-quiet)}
+.av-sweep-controls input {min-width:0;flex:1;margin:0;cursor:pointer}
+.av-sweep-text {font:540 .84rem/1.35 var(--ng-sans);color:var(--ng-muted);text-align:right;min-width:16.6rem}
+[lang^=zh] .av-sweep-text {min-width:12rem}
+@media(max-width:600px){.av-sweep-controls{flex-wrap:wrap;gap:.38rem .78rem}.av-sweep-text{min-width:0;width:100%;text-align:center}}
+@media print{.av-sweep-controls{display:none}}
